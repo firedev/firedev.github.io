@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="inward">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>inward</title>
 <meta name="description" content="Школа внимания. 15 минут в день: карточка на 3 минуты, потом практика — дыхание, задержка дыхания, игра на внимание, тишина.">
@@ -1124,7 +1125,7 @@ SCREENS.game = p => {
   A.gback = () => go('games');
   A.gstart = () => MECH[g.mech](g);
   draw();
-  if (p.has('auto')) A.gstart();
+  if (p.has('auto') && MECH[g.mech]) A.gstart(); // a card has nothing to start
 };
 
 /* ---- Заметка ---- */
