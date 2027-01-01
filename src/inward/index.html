@@ -50,6 +50,8 @@ h2{font-size:13px;margin:0;font-weight:500;color:var(--muted);letter-spacing:.06
 p{margin:0}
 .muted{color:var(--muted)}.small{font-size:14px}.faint{color:var(--faint)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--gap);display:flex;flex-direction:column;gap:8px}
+a.card{color:inherit;text-decoration:none}
+.read{display:flex;flex-direction:column;gap:14px;font-size:19px;line-height:1.5}
 .btn{min-height:var(--tap);border-radius:var(--r);border:1px solid var(--line);background:var(--raise);padding:0 20px;font-size:17px;font-weight:550;width:100%}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;min-height:64px;font-size:19px}
 .btn.quiet{background:none;border-color:transparent;color:var(--muted);min-height:44px;font-size:15px;font-weight:450}
@@ -441,17 +443,17 @@ function dayPlan(n) {
 }
 console.assert([...Array(120)].every((_, j) => dayPlan(j + 1).every(id => id.startsWith('g:') ? GAMES.some(g => g.id === id.slice(2) && TIMED.concat('holdpair', 'seq').includes(g.mech)) : BLOCKS[id])), 'self-check: path — every block of trainings 1-120 exists and is playable');
 console.assert(stageOf(7).i === 0 && stageOf(8).i === 1 && stageOf(8).k === 1 && stageOf(91).i === 3 && stageOf(92).i === 3 && stageOf(92).k >= 22, 'self-check: path — stages and loop after the last');
-const CARDS = ['Сиди молча', 'Не верь мыслям', 'Пройди сквозь', 'Попробуй фридайвинг', 'Самадхи', 'Никогда не ныряй один', 'Джханы'];
-// Opening lines of the Tell Others cards (~/Life/Sites/tellothers/src/_cards/*.ru.md)
-const EXCERPTS = [
-  'Сесть. Закрыть глаза. Дышать. Заметил что думаешь — вернись к дыханию. Это вся техника.',
-  'Ты не голос в голове. Ты тот, кто его слышит.',
-  'Ныряю. На 75 метрах держу в голове одну фразу: сейчас будет самое неприятное, но ничего не произойдёт.',
-  'Фридайвинг — тренировка способности оставаться спокойным. Не смог успокоиться — не нырнул. Медитируй или всплывай.',
-  'Самадхи — состояние собранности в медитации. Во фридайвинге его ловят, когда ныряешь не сопротивляясь воде.',
-  'Никогда не ныряй один. Под водой ты не чувствуешь, как отключаешься. Между тобой и концом одно — партнёр, который смотрит на тебя.',
-  'Джханы — восемь ступеней углубления в медитации. Практика одна и та же: сиди молча. Глубина приходит сама.',
+// Tell Others cards, word for word; regenerate with `node bin/cards.mjs --write`.
+const CARDS = [
+  {"id":"meditation","title":"Медитация","text":["Сядь. Закрой глаза. Дыши. Заметил, что думаешь, — вернись к дыханию.","Это вся техника.","Цель медитации — не реагировать. Расшириться внутри. Цель просветления — перманентное присутствие. Вспоминай, что ты дышишь. Замечай дыхание в течение дня. Это возвращает тебя в текущий момент.","Делай всё медленно. Не реагируй. Быстрее — не значит лучше. Этому учит и фридайвинг.","Это способ заметить, что ты — не твои мысли. Двадцать минут сидения — и видно, как одни и те же скрипты крутятся по кругу. Помедитировав подольше, перестаёшь путать сценарий с собой.","Ключи: любовь, расслабление, доверие, баланс, принятие, отпускание, отсутствие оценки.","У глубины есть карта: собранность — самадхи, наблюдение — випассана.","Медитация — парадоксальный лайфхак: хорошее начинает случаться, когда перестаёшь так стараться его устроить.","Медитация — это пост для ума.","Попробуй утром, до того как взять телефон."]},
+  {"id":"dont-believe-thoughts","title":"Не верь мыслям","text":["Ты не голос в голове. Ты тот, кто его слышит.","Лежал после съёмок, медитировал. Я не этот чел, а его жизнь.","Поищи того, кто думает мысли, — не найдёшь: это анатта. А тот, кто их видит, — атман.","Иллюзия не мир, как это может показаться. Иллюзия — плёнка из мыслей, наложенная на мир.","Мозг не может не думать, как желудок не может не переваривать. Значит надо выбирать, чем его кормить.","Думая, ты не решаешь проблемы. Думая, ты их создаёшь.","Подумай один раз хорошенько — и больше не возвращайся. Решения принимаются один раз, потом исполняются на автомате.","Сиди молча."]},
+  {"id":"through","title":"Пройди сквозь","text":["От одной мысли, что придётся проплыть сто метров на задержке дыхания, у меня холодеет внутри. Сижу на бортике, готовлюсь к неминуемой гибели.","Ныряю. На 75 метрах держу в голове одну фразу: сейчас будет самое неприятное, но ничего не произойдёт. Сотка. Выныриваю — стена пробита.","Неминуемая гибель оказалась лишь ощущениями в теле. Аргументами их не переубедить — нужен прожитый момент.","Стена — не объект. Стена — это процесс. Проходишь сквозь неё, и она исчезает.","Этому учат фридайвинг и задержки дыхания. Каждая новая глубина, каждая задержка дотрагивается до того, что ты считал своими пределами. И в жизни спокойно идёшь к тому, что казалось невозможным.","С плохими мыслями то же самое: выключить их нельзя, можно только дать им пройти. Страх плохих мыслей хуже самих мыслей. Мысль пришла и ушла, а страх, что она придёт, — вечный.","Поймал себя на «как бы чего не вышло» — спроси себя: что бы ты сделал, если бы не боялся? В ответе — настоящая жизнь.","Пройди сквозь страх."]},
+  {"id":"try-freediving","title":"Попробуй фридайвинг","text":["Фридайвинг — это не плавание и даже не ныряние. Это тренировка способности оставаться спокойным.","Нельзя нырять злым и раздражённым: сразу начнёт не хватать дыхания. Не смог успокоиться — не нырнул. Медитируй или всплывай.","Фридайвинг — это не преодоление, а отпускание. Все погружения должны быть лёгкими и приятными. Как и всё в жизни.","Инструкторский мануал гласит: говори студентам, что делать, а не чего не делать. Мы учим не фридайвингу, а спокойствию и невозмутимости. Контролю. И контроль в том, чтобы отпустить контроль.","Когда кажется какая-то дичь, просто расслабляешь ум и проваливаешься сквозь неё. С барьерами внутри себя так же: остаёшься невозмутимым, и они растворяются.","Ныряя, ты оставляешь персонажа на поверхности и погружаешься из его мира в самого себя. Отключаешься от суфлёра ума.","Лучший дайв — когда двигаешься без мыслей и думаешь без слов. В медитации это состояние называют самадхи — ты просто исчезаешь.","Глубина вымывает из тебя всё ненужное. И после этого ты можешь выбирать, что впустить обратно в свою жизнь.","Попробуйте фридайвинг. Это спортзал для духа.","Free as in freedom."]},
+  {"id":"samadhi","title":"Самадхи","text":["Самадхи — состояние собранности в медитации. Углубляется через джханы.","Во фридайвинге его ловят, когда ныряешь не сопротивляясь воде. С этого начинается фридайвер.","Вчера вспомнил: на фридайвинге я оказался в самадхи и пытался воспроизвести его медитацией — там делать-то нечего, просто полностью расслабиться и отключиться от происходящего. Оказалось, не так-то просто. Проще нырнуть поглубже. Тебя нет, и ощущения волшебные."]},
+  {"id":"never-dive-alone","title":"Никогда не ныряй один","text":["Никогда не ныряй один. Это первая заповедь фридайвинга, её дают раньше любой техники.","Под водой ты не чувствуешь, как отключаешься. Просто гаснет свет. Между тобой и концом одно — партнёр, который смотрит на тебя.","Поэтому ныряют парами. Один идёт вниз, другой встречает у поверхности.","Или ты смотришь за кем-то, или смотрят за тобой. В этом всё.","Так же и в жизни. Не живи её в одиночку.","Вселенная действует через других людей."]},
+  {"id":"vipassana","title":"Випассана","text":["Випассана — техника наблюдения. «Видеть как есть».","Смотришь на непостоянство, неудовлетворённость и отсутствие постоянного «я» — прямо в собственном уме.","Уму даёшь одну задачу: наблюдай. Больше ничего.","Одиночество — это страдание. Уединение — это випассана."]},
 ];
+const cardOf = n => CARDS[(n - 1) % CARDS.length];
 const SAFETY = 'Только сидя или лёжа. Не в воде, не в ванне, не за рулём.';
 const BW_SAFETY = 'Только сидя или лёжа, на суше. Не в воде, не в ванне, не за рулём. Кружится голова — дыши спокойно.';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -525,6 +527,13 @@ function next() {
   if (i >= run.ids.length) { run = null; pendingSay = 'Тренировка пройдена'; return go('note?done=1'); }
   run.i = i; pendingSay = 'Дальше. ' + sayBlock(run.ids[i]); go(routeOf(run.ids[i]));
 }
+// A training opens with its card; the five-minute day goes straight to the practice.
+function startRun() {
+  run = {ids: plan(), i: -1};
+  speak(' '); // iOS lets the page talk only after a speak() inside a tap
+  if (!S.minimal) { pendingSay = `Тренировка ${S.day}. ${cardOf(S.day).title}`; return go('card'); }
+  next(); pendingSay = `Тренировка ${S.day}. ${sayBlock(run.ids[0])}`;
+}
 function doneScreen(title, lines, cta = 'Дальше', again = next) {
   shell({back: !run, title: '', body: `<div class="center"><h1>${title}</h1>${lines.map(l => `<p class="${l.startsWith('!') ? 'warn' : 'muted'}">${esc(l.replace(/^!/, ''))}</p>`).join('')}</div>`,
     foot: `<button class="btn primary" data-act="next">${cta}</button>`});
@@ -579,16 +588,16 @@ SCREENS.welcome = p => {
 /* ---- Сегодня ---- */
 SCREENS.today = () => {
   const ids = plan(), total = ids.reduce((a, id) => a + blockLen(id), 0);
-  const {i: si, k} = stageOf(S.day), st = STAGES[si], wk = Math.floor((k - 1) / 7), ci = (S.day - 1) % CARDS.length;
+  const {i: si, k} = stageOf(S.day), st = STAGES[si], wk = Math.floor((k - 1) / 7), card = cardOf(S.day);
   const segs = [...Array(7)].map((_, j) => `<i class="${j + 1 < k - wk * 7 ? 'done' : j + 1 === k - wk * 7 ? 'now' : ''}"></i>`).join('');
   const last = S.notes[S.notes.length - 1], doneToday = S.today.done || 0;
   shell({back: false, title: doneToday ? `Сегодня пройдено: ${doneToday}` : '', body: `
     <div><h2>${st.name} · ${si ? `неделя ${wk + 1} · тренировка ${k - wk * 7} из 7` : `тренировка ${k} из 7`}</h2><div class="path" style="margin-top:10px">${segs}</div></div>
-    <div class="card">
+    <a class="card" href="#card">
       <h2>Карточка · 3 мин</h2>
-      <h1>${CARDS[ci]}</h1>
-      <p class="muted">${EXCERPTS[ci]}</p>
-    </div>
+      <h1>${esc(card.title)}</h1>
+      <p class="muted">${esc(card.text[0])}</p>
+    </a>
     <div class="row" style="align-items:baseline"><h2>Практика</h2><span class="muted small">${Math.round(total / 60)} мин</span></div>
     <div class="plan">${ids.map(id => `<div class="item"><span class="name">${titleOf(id)}</span>
       ${id.startsWith('g:') && !gOf(id).min ? `<span class="step"><b>≈ ${fmt(blockLen(id))}</b></span>` : `<span class="step"><button data-act="step" data-v="${id}:-1" aria-label="меньше">−</button><b>${fmt(blockLen(id))}</b><button data-act="step" data-v="${id}:1" aria-label="больше">+</button></span>`}</div>`).join('')}</div>
@@ -600,8 +609,31 @@ SCREENS.today = () => {
     foot: `<button class="btn primary" data-act="start">Начать</button>`});
   A.step = v => { const [id, d] = v.split(/:(?=-?1$)/); if (id.startsWith('g:')) { const g = gOf(id); S.gmin[g.id] = Math.min(g.max || 30, Math.max(g.lo || .5, gmin(g) + +d)); } else { const b = BLOCKS[id]; S.len[id] = Math.max(b.min, blockLen(id) + d * b.step); } save(); SCREENS.today(); };
   A.minimal = () => { S.minimal = !S.minimal; save(); SCREENS.today(); };
-  A.start = () => { run = {ids: plan(), i: 0}; pendingSay = 'Тренировка ' + S.day + '. ' + sayBlock(run.ids[0]); go(routeOf(run.ids[0])); };
+  A.start = startRun;
   A.reset = () => { if (confirm('Стереть весь прогресс на этом устройстве?')) { localStorage.removeItem(KEY); S = fresh(); SCREENS.today(); } };
+};
+
+/* ---- Карточка ---- */
+SCREENS.card = () => {
+  const c = cardOf(S.day);
+  let said = []; // the utterances being read; kept here so the browser does not drop them before onend
+  if (run) run.i = -1;
+  const draw = () => shell({title: 'Карточка', body: `<article class="read" data-card="${c.id}"><h1>${esc(c.title)}</h1>${c.text.map(t => `<p>${esc(t)}</p>`).join('')}</article>`,
+    foot: `<button class="sw ${S.voice ? 'on' : ''}" data-act="voice" aria-pressed="${S.voice}"><span>читать вслух</span><s></s></button><button class="btn primary" data-act="go">К практике</button>`});
+  // One utterance per paragraph, so no single one runs long. The pause: Safari can lose onend right after cancel().
+  const read = () => later(() => {
+    if (!S.voice || !window.speechSynthesis) return;
+    try {
+      const mine = said = c.text.map(t => { const u = new SpeechSynthesisUtterance(t); u.lang = 'ru-RU'; return u; });
+      // Read to the end during a training: the practice starts by itself, eyes stay closed.
+      mine[mine.length - 1].onend = () => { if (run && said === mine) later(() => said === mine && A.go(), 2000); };
+      said.forEach(u => speechSynthesis.speak(u));
+    } catch (e) {}
+  }, 300);
+  onLeave(() => { said = []; });
+  A.go = () => { if (!run) run = {ids: plan(), i: -1}; next(); };
+  A.voice = () => { S.voice = !S.voice; save(); said = []; try { speechSynthesis.cancel(); } catch (e) {} const y = $('.body').scrollTop; draw(); $('.body').scrollTop = y; read(); };
+  draw(); read();
 };
 
 /* ---- Дыхание ---- */
@@ -1140,7 +1172,7 @@ SCREENS.note = p => {
     const nx = stageOf(S.day), nst = STAGES[nx.i];
     shell({back: false, title: '', body: `<div class="center"><h1>Тренировка ${n} пройдена</h1><p class="muted">Следующая: ${nst.name}, ${dayPlan(S.day).length} блоков, ${Math.round(dayPlan(S.day).reduce((a, id) => a + blockLen(id), 0) / 60)} мин.</p><p class="muted small">Можно сейчас, можно завтра.</p></div>`,
       foot: `<button class="btn primary" data-act="nextday">Следующая тренировка</button><button class="btn quiet" data-act="enough">На сегодня всё</button>`});
-    A.nextday = () => { S.minimal = false; save(); run = {ids: plan(), i: 0}; pendingSay = 'Тренировка ' + S.day + '. ' + sayBlock(run.ids[0]); go(routeOf(run.ids[0])); };
+    A.nextday = () => { S.minimal = false; save(); startRun(); };
     A.enough = () => go('today');
   };
 };
